@@ -1,0 +1,10 @@
+{
+  "id": "opengatem",
+  "name": "ChatGPTM",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Open ChatGPT in a persistent right-side Obsidian webview with one-time-code login guidance.",
+  "author": "reallygood83",
+  "authorUrl": "https://x.com/reallygood83",
+  "isDesktopOnly": true
+}
