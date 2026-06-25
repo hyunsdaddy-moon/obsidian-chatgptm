@@ -2,7 +2,7 @@
 
 ChatGPTM은 Obsidian 오른쪽 사이드바에서 ChatGPT를 열어 쓰기 위한 데스크톱 전용 플러그인입니다.
 
-기존 OpenGateM을 기반으로 하되, ChatGPT 사용에 맞춰 이름, 아이콘, 로그인 안내, 화면 구성을 조정했습니다. 플러그인 내부 ID는 기존 설치와 로그인 프로필을 유지하기 위해 `opengatem`으로 남겨 두었습니다.
+플러그인 ID와 설치 폴더 이름은 `chatgptm`입니다.
 
 ## 주요 기능
 
@@ -29,7 +29,7 @@ styles.css
 3. 복사 대상 폴더는 아래와 같습니다.
 
 ```text
-<vault>/.obsidian/plugins/opengatem/
+<vault>/.obsidian/plugins/chatgptm/
 ```
 
 4. Obsidian을 다시 불러오거나 재시작합니다.

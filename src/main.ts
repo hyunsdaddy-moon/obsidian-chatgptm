@@ -10,7 +10,7 @@ import {
   type WorkspaceLeaf,
 } from 'obsidian';
 
-const VIEW_TYPE_OPENGATEM = 'opengatem-view';
+const VIEW_TYPE_CHATGPTM = 'chatgptm-view';
 const PLUGIN_NAME = 'ChatGPTM';
 const CHATGPT_ICON_ID = 'chatgptm-icon';
 const DEFAULT_USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
@@ -21,7 +21,7 @@ const CHATGPT_ICON_SVG = `
 
 type InsertTarget = 'cursor' | 'end';
 
-interface OpenGateMSettings {
+interface ChatGPTMSettings {
   homeUrl: string;
   profileKey: string;
   userAgent: string;
@@ -29,9 +29,9 @@ interface OpenGateMSettings {
   insertTarget: InsertTarget;
 }
 
-const DEFAULT_SETTINGS: OpenGateMSettings = {
+const DEFAULT_SETTINGS: ChatGPTMSettings = {
   homeUrl: 'https://chatgpt.com',
-  profileKey: 'opengatem',
+  profileKey: 'chatgptm',
   userAgent: DEFAULT_USER_AGENT,
   zoomFactor: 1,
   insertTarget: 'cursor',
@@ -55,22 +55,22 @@ type WebviewElement = HTMLElement & {
   isDevToolsOpened(): boolean;
 };
 
-export default class OpenGateMPlugin extends Plugin {
-  declare settings: OpenGateMSettings;
+export default class ChatGPTMPlugin extends Plugin {
+  declare settings: ChatGPTMSettings;
   private lastMarkdownView: MarkdownView | null = null;
 
   async onload(): Promise<void> {
     await this.loadSettings();
     addIcon(CHATGPT_ICON_ID, CHATGPT_ICON_SVG);
 
-    this.registerView(VIEW_TYPE_OPENGATEM, (leaf) => new OpenGateMView(leaf, this));
+    this.registerView(VIEW_TYPE_CHATGPTM, (leaf) => new ChatGPTMView(leaf, this));
 
     this.addRibbonIcon(CHATGPT_ICON_ID, `Open ${PLUGIN_NAME}`, () => {
       void this.activateView();
     });
 
     this.addCommand({
-      id: 'open-opengatem',
+      id: 'open-chatgptm',
       name: `Open ${PLUGIN_NAME}`,
       callback: () => void this.activateView(),
     });
@@ -97,11 +97,11 @@ export default class OpenGateMPlugin extends Plugin {
     this.registerEvent(this.app.workspace.on('file-open', () => this.rememberMarkdownView()));
     this.rememberMarkdownView();
 
-    this.addSettingTab(new OpenGateMSettingTab(this));
+    this.addSettingTab(new ChatGPTMSettingTab(this));
   }
 
   onunload(): void {
-    this.app.workspace.detachLeavesOfType(VIEW_TYPE_OPENGATEM);
+    this.app.workspace.detachLeavesOfType(VIEW_TYPE_CHATGPTM);
   }
 
   async loadSettings(): Promise<void> {
@@ -123,7 +123,7 @@ export default class OpenGateMPlugin extends Plugin {
 
   async activateView(url?: string): Promise<void> {
     const { workspace } = this.app;
-    let leaf = workspace.getLeavesOfType(VIEW_TYPE_OPENGATEM)[0];
+    let leaf = workspace.getLeavesOfType(VIEW_TYPE_CHATGPTM)[0];
     if (!leaf) {
       const rightLeaf = workspace.getRightLeaf(false);
       if (!rightLeaf) {
@@ -131,12 +131,12 @@ export default class OpenGateMPlugin extends Plugin {
         return;
       }
       leaf = rightLeaf;
-      await leaf.setViewState({ type: VIEW_TYPE_OPENGATEM, active: true });
+      await leaf.setViewState({ type: VIEW_TYPE_CHATGPTM, active: true });
     }
 
     workspace.revealLeaf(leaf);
     const view = leaf.view;
-    if (view instanceof OpenGateMView && url) {
+    if (view instanceof ChatGPTMView && url) {
       await view.navigate(url);
     }
   }
@@ -186,8 +186,8 @@ export default class OpenGateMPlugin extends Plugin {
   }
 
   private async insertCurrentPageFromOpenView(): Promise<void> {
-    const view = this.app.workspace.getLeavesOfType(VIEW_TYPE_OPENGATEM)[0]?.view;
-    if (view instanceof OpenGateMView) {
+    const view = this.app.workspace.getLeavesOfType(VIEW_TYPE_CHATGPTM)[0]?.view;
+    if (view instanceof ChatGPTMView) {
       await view.insertSelectionOrLink();
       return;
     }
@@ -195,20 +195,20 @@ export default class OpenGateMPlugin extends Plugin {
   }
 }
 
-class OpenGateMView extends ItemView {
-  private plugin: OpenGateMPlugin;
+class ChatGPTMView extends ItemView {
+  private plugin: ChatGPTMPlugin;
   private webview: WebviewElement | null = null;
   private loginHintEl: HTMLElement | null = null;
   private statusEl: HTMLElement | null = null;
   private title = PLUGIN_NAME;
 
-  constructor(leaf: WorkspaceLeaf, plugin: OpenGateMPlugin) {
+  constructor(leaf: WorkspaceLeaf, plugin: ChatGPTMPlugin) {
     super(leaf);
     this.plugin = plugin;
   }
 
   getViewType(): string {
-    return VIEW_TYPE_OPENGATEM;
+    return VIEW_TYPE_CHATGPTM;
   }
 
   getDisplayText(): string {
@@ -420,10 +420,10 @@ class OpenGateMView extends ItemView {
   }
 }
 
-class OpenGateMSettingTab extends PluginSettingTab {
-  plugin: OpenGateMPlugin;
+class ChatGPTMSettingTab extends PluginSettingTab {
+  plugin: ChatGPTMPlugin;
 
-  constructor(plugin: OpenGateMPlugin) {
+  constructor(plugin: ChatGPTMPlugin) {
     super(plugin.app, plugin);
     this.plugin = plugin;
   }
@@ -452,7 +452,7 @@ class OpenGateMSettingTab extends PluginSettingTab {
       .setName('Profile key')
       .setDesc('Used as the persistent Electron webview partition. Change this only if you want a separate login profile.')
       .addText((text) => text
-        .setPlaceholder('opengatem')
+        .setPlaceholder('chatgptm')
         .setValue(this.plugin.settings.profileKey)
         .onChange(async (value) => {
           this.plugin.settings.profileKey = sanitizeProfileKey(value || DEFAULT_SETTINGS.profileKey);

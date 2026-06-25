@@ -2,7 +2,7 @@
 
 ChatGPTM is a desktop-only Obsidian plugin that opens ChatGPT in the right sidebar.
 
-It is based on the original OpenGateM workflow, but adjusted for ChatGPT: name, icon, login guidance, and a cleaner full-width sidebar view. The internal plugin id remains `opengatem` so existing installs and webview login profiles can keep working.
+The plugin ID and installation folder name are `chatgptm`.
 
 ## Features
 
@@ -29,7 +29,7 @@ styles.css
 3. The target folder is:
 
 ```text
-<vault>/.obsidian/plugins/opengatem/
+<vault>/.obsidian/plugins/chatgptm/
 ```
 
 4. Reload or restart Obsidian.

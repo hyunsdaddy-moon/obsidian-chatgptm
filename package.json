@@ -1,5 +1,5 @@
 {
-  "name": "opengatem",
+  "name": "chatgptm",
   "version": "0.1.0",
   "description": "ChatGPTM - right-side ChatGPT webview for Obsidian",
   "main": "main.js",
